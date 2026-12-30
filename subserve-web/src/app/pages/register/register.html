@@ -60,11 +60,29 @@
 
     <button
       type="submit"
-      class="w-full bg-[#61b390] hover:bg-[#01352c] text-white p-3 rounded-lg font-semibold transition-colors shadow-md"
+      [disabled]="registerForm.invalid"
+      [ngClass]="registerForm.valid ? 'bg-[#01352c] ring-2 ring-[#61b390]/50' : 'bg-[#61b390] hover:bg-[#01352c]'"
+      class="w-full text-white p-3 rounded-lg font-semibold transition-colors shadow-md disabled:opacity-60"
     >
       Register Account
     </button>
 
   </form>
+
+  @if (showSuccessPopup) {
+  <div class="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
+    <div class="w-full max-w-sm rounded-lg bg-white p-6 text-center shadow-xl">
+      <h2 class="text-lg font-bold text-[#01352c]">Successfully registered</h2>
+      <p class="mt-2 text-sm text-gray-600">Your Subserve account has been created.</p>
+      <button
+        type="button"
+        (click)="closeSuccessPopup()"
+        class="mt-5 w-full rounded-lg bg-[#01352c] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#61b390]"
+      >
+        Continue to Login
+      </button>
+    </div>
+  </div>
+}
 
 </div>
