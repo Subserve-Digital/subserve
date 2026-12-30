@@ -1,0 +1,122 @@
+[
+  {
+    "id": "home-affairs",
+    "category": "Public Helpdesk",
+    "pillarColor": "#01352c",
+    "title": "eHomeAffairs Appointments",
+    "description": "Assistance with online Smart ID and passport applications & slot bookings.",
+    "price": "R50 – R100",
+    "route": "/services/home-affairs",
+    "status": "online"
+  },
+  {
+    "id": "sars",
+    "category": "Public Helpdesk",
+    "pillarColor": "#01352c",
+    "title": "SARS eFiling Support",
+    "description": "Retrieving tax numbers, checking compliance status, and downloading Statement of Accounts.",
+    "price": "R100 – R250",
+    "route": "/services/sars",
+    "status": "online"
+  },
+  {
+    "id": "psira",
+    "category": "Public Helpdesk",
+    "pillarColor": "#01352c",
+    "title": "PSIRA & Security Verifications",
+    "description": "Verification and status checks for local security personnel and businesses.",
+    "price": "R50 – R100",
+    "route": "/services/psira",
+    "status": "online"
+  },
+  {
+    "id": "sassa",
+    "category": "Public Helpdesk",
+    "pillarColor": "#01352c",
+    "title": "SASSA & SRD Applications",
+    "description": "Tracking grant statuses, updating banking details, and application appeals.",
+    "price": "R30 – R80",
+    "route": "/services/sassa",
+    "status": "in_store"
+  },
+  {
+    "id": "cv-design",
+    "category": "Career & Admin",
+    "pillarColor": "#61b390",
+    "title": "Professional ATS CV Design",
+    "description": "Modern, ATS-friendly CV creation, formatting, and tailored cover letters.",
+    "price": "R80 – R150",
+    "route": "/services/cv-design",
+    "status": "online"
+  },
+  {
+    "id": "print",
+    "category": "Document Hub",
+    "pillarColor": "#61b390",
+    "title": "A4 / A3 Printing & Copying",
+    "description": "High-resolution monochrome and color printing on Canon iX6840 infrastructure.",
+    "price": "From R5/page",
+    "route": "/services/print",
+    "status": "in_store"
+  },
+  {
+    "id": "scan",
+    "category": "Document Hub",
+    "pillarColor": "#61b390",
+    "title": "Scanning & Digital Archiving",
+    "description": "Secure document scanning directly to email or USB storage.",
+    "price": "R5 – R15",
+    "route": "/services/scan",
+    "status": "in_store"
+  },
+  {
+    "id": "lamination",
+    "category": "Document Hub",
+    "pillarColor": "#61b390",
+    "title": "Heavy-Duty A4 / A3 Lamination",
+    "description": "Weatherproof pouch lamination for certificates and zinc outdoor signs.",
+    "price": "R15 – R350",
+    "route": "/services/lamination",
+    "status": "coming_soon"
+  },
+  {
+    "id": "cipc",
+    "category": "Business Setup",
+    "pillarColor": "#61b390",
+    "title": "CIPC & Tax Registration",
+    "description": "New company registrations, Director amendments, and Tax Compliance PINs.",
+    "price": "R350 – R850",
+    "route": "/services/cipc",
+    "status": "online"
+  },
+  {
+    "id": "os-install",
+    "category": "Tech Support",
+    "pillarColor": "#1f2937",
+    "title": "OS Installation & Upgrades",
+    "description": "Clean installs of Windows 10/11 or Ubuntu Linux, dual-boot setups, and driver updates.",
+    "price": "R250 – R450",
+    "route": "/services/os-install",
+    "status": "in_store"
+  },
+  {
+    "id": "troubleshoot",
+    "category": "Tech Support",
+    "pillarColor": "#1f2937",
+    "title": "Software & Virus Removal",
+    "description": "Malware cleanup, office suite configuration, and PC speed optimization.",
+    "price": "R200 – R350",
+    "route": "/services/troubleshoot",
+    "status": "in_store"
+  },
+  {
+    "id": "pos-setup",
+    "category": "SMME Software",
+    "pillarColor": "#1f2937",
+    "title": "Custom POS & Booking Systems",
+    "description": "Odoo/ERPNext POS setups, QloApps B&B booking engines, and thermal receipt integration.",
+    "price": "From R1,500",
+    "route": "/services/pos-setup",
+    "status": "coming_soon"
+  }
+]
