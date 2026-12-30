@@ -33,3 +33,6 @@ build/
 .vscode/
 logs/subserve-sync.log
 ./logs
+
+.env
+./.env
