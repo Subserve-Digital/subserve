@@ -1,13 +1,12 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { ProductModel } from '../interfaces/product.model';
-import { environment } from '../../environments/environment.development';
+import { environment } from '../../environments/environment';
 
 @Injectable({ providedIn: 'root' })
 export class ProductService {
+  private readonly api = `${environment.apiBaseUrl}/api/products`;
 
-  private api = 'http://localhost:9091/api/products';
-  
   products: ProductModel[] = [];
 
   constructor(private http: HttpClient) {}
@@ -16,8 +15,8 @@ export class ProductService {
     return this.http.get<ProductModel[]>(this.api);
   }
 
-  getProduct(id: string|null) {
-    //return this.http.get<ProductModel>(`${this.api}/${id}`);
-    return;
+  getProduct(id: string | null) {
+    if (!id) return;
+    return this.http.get<ProductModel>(`${this.api}/${id}`);
   }
 }
