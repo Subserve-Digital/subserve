@@ -1,4 +1,6 @@
+// src/environments/environment.ts
 export const environment = {
   production: true,
-  apiBaseUrl: 'https://odoo.subserve.co.za'
+  envName: 'prod',
+  apiBaseUrl: 'https://subserve-backend.onrender.com'
 };
