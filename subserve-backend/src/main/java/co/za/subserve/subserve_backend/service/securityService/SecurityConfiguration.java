@@ -72,12 +72,21 @@ public class SecurityConfiguration {
     CorsConfigurationSource corsConfigurationSource() {
         CorsConfiguration configuration = new CorsConfiguration();
 
-        configuration.setAllowedOriginPatterns(List.of(
+        List<String> origins = new java.util.ArrayList<>(List.of(
                 "http://localhost:4200",
                 "http://localhost:4201",
-                prodAllowedOrigin
-
+                "https://subserve.co.za",
+                "https://www.subserve.co.za"
         ));
+        if (prodAllowedOrigin != null && !prodAllowedOrigin.isBlank()) {
+        for (String origin : prodAllowedOrigin.split(",")) {
+                String trimmed = origin.trim();
+                if (!trimmed.isEmpty() && !origins.contains(trimmed)) {
+                origins.add(trimmed);
+                }
+        }
+        }
+        configuration.setAllowedOriginPatterns(origins);
 
         configuration.setAllowedMethods(List.of(
                 "GET", "POST", "PUT", "DELETE", "OPTIONS"
