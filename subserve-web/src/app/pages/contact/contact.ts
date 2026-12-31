@@ -31,7 +31,7 @@ export class Contact {
     this.errorMessage = '';
 
     this.contactService.sendInquiry(this.formData).pipe(
-      timeout(8000), // Force completion/error if response takes longer than 8 seconds
+      timeout(30000), // Force completion/error if response takes longer than 8 seconds
       finalize(() => {
         // Guaranteed to unlock the button whether it succeeds, fails, or times out
         this.isSubmitting = false;
