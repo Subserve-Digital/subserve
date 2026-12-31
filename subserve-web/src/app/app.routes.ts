@@ -21,7 +21,7 @@ export const routes: Routes = [
   { path: 'checkout', component: CheckoutComponent },
   { path: 'delivery-areas', component: DeliveryComponent },
   {path:'login',component:Login},
-  {path:'register', component:Register},
+  { path: 'register', loadComponent: () => import('./pages/register/register').then(m => m.Register) },
   {path:'services', component:VasServices},
   {path:'about',component:About},
   {path:'contact',component:Contact},

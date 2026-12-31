@@ -1,4 +1,5 @@
-import { Component, OnInit, inject } from '@angular/core';
+import { Component, OnInit, inject, PLATFORM_ID } from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
 import { RouterLink } from '@angular/router';
 
@@ -15,6 +16,8 @@ export interface ServiceItem {
   status: ServiceStatus;
 }
 
+const SERVICES_CACHE_KEY = 'subserve_services_cache_v1';
+
 @Component({
   selector: 'app-vas-services',
   imports: [RouterLink],
@@ -23,21 +26,49 @@ export interface ServiceItem {
 })
 export class VasServices implements OnInit {
   private http = inject(HttpClient);
+  private platformId = inject(PLATFORM_ID);
+
   services: ServiceItem[] = [];
   loadError = false;
 
   ngOnInit(): void {
-    // Uses relative path so it works on both localhost and GitHub Pages subpaths
-    this.http.get<ServiceItem[]>('./data/services.json').subscribe({
+    const isBrowser = isPlatformBrowser(this.platformId);
+
+    // 1. Hydrate immediately from sessionStorage so refresh never flashes blank
+    if (isBrowser) {
+      const cached = this.readCache();
+      if (cached.length > 0) {
+        this.services = cached;
+      }
+    }
+
+    // 2. Refresh from /data/services.json and update cache
+    this.http.get<ServiceItem[]>('/data/services.json').subscribe({
       next: (data) => {
-        this.services = Array.isArray(data) ? data : [];
+        const list = Array.isArray(data) ? data : [];
+        this.services = list;
         this.loadError = false;
+        if (isBrowser && list.length > 0) {
+          sessionStorage.setItem(SERVICES_CACHE_KEY, JSON.stringify(list));
+        }
       },
       error: (err) => {
         console.error('Failed to load services:', err);
-        this.loadError = true;
+        // Only show the error banner if we have nothing cached to render
+        this.loadError = this.services.length === 0;
       },
     });
+  }
+
+  private readCache(): ServiceItem[] {
+    try {
+      const raw = sessionStorage.getItem(SERVICES_CACHE_KEY);
+      if (!raw) return [];
+      const parsed = JSON.parse(raw);
+      return Array.isArray(parsed) ? parsed : [];
+    } catch {
+      return [];
+    }
   }
 
   isAvailableInStore(status: ServiceStatus): boolean {

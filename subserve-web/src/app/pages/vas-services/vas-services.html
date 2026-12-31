@@ -4,15 +4,16 @@
     Community & Digital Services
   </h1>
 
-  @if (loadError) {
+   @if (loadError) {
     <div class="p-4 mb-6 rounded bg-red-50 border border-red-200 text-red-800 text-sm text-center">
       Could not load services list. Check that <code>public/data/services.json</code> exists and <code>provideHttpClient()</code> is registered.
     </div>
-  }
+  } 
 
-  <div class="grid md:grid-cols-3 gap-6">
+
+   <div class="grid md:grid-cols-3 gap-6">
     @for (service of services; track service.id) {
-      <div
+       <div
         class="p-6 bg-white shadow rounded-lg border-t-4 flex flex-col justify-between"
         [style.border-top-color]="service.pillarColor"
       >
@@ -60,8 +61,8 @@
             </button>
           }
         </div>
-      </div>
+      </div> 
     }
-  </div>
+  </div> 
 
 </section>
