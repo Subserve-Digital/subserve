@@ -17,3 +17,6 @@ Investment dashboards (future)
 Tech services platform
 
 This is your commerce brain
+
+
+./mvnw spring-boot:run
