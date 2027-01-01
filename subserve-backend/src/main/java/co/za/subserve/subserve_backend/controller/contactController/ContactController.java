@@ -10,7 +10,6 @@ import java.util.Map;
 
 @RestController
 @RequestMapping("/api/v1/contact")
-@CrossOrigin(origins = "*")
 public class ContactController {
 
     @Autowired
