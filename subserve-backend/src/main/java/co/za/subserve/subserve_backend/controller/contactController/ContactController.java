@@ -34,7 +34,7 @@ public class ContactController {
 
     public ContactController(
             @Value("${resend.api-key}") String apiKey,
-            @Value("${resend.from:noreply@subserve.co.za}") String fromEmail,
+            @Value("${resend.from:onboarding@resend.dev}") String fromEmail,
             @Value("${resend.to:subserve.co.za@gmail.com}") String toEmail,
             @Value("${resend.daily-cap:95}") int dailyCap
     ) {
