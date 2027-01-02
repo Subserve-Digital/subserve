@@ -60,7 +60,7 @@
       </a>
 
       <!-- Desktop Auth Links -->
-      <div class="hidden md:block">
+      <div class="hidden md:block" *ngIf="authUiEnabled">
         <ng-container *ngIf="isLoggedIn; else guest">
           <div class="flex items-center gap-3">
             <a routerLink="/profile" class="hover:text-[#61b390] transition-colors text-sm font-medium">
@@ -94,47 +94,7 @@
   </div>
 
   <!-- Mobile Dropdown Menu -->
-  <div 
-    *ngIf="isMenuOpen" 
-    class="md:hidden mt-4 pt-4 border-t border-[#61b390]/30 flex flex-col gap-4 font-medium animate-fadeIn"
-  >
-    <a 
-      routerLink="/services" 
-      routerLinkActive="text-[#61b390]" 
-      (click)="closeMenu()" 
-      class="hover:text-[#61b390] transition-colors py-1"
-    >
-      Services
-    </a>
-
-    <a 
-      routerLink="/orders" 
-      routerLinkActive="text-[#61b390]" 
-      (click)="closeMenu()" 
-      class="hover:text-[#61b390] transition-colors py-1"
-    >
-      Orders
-    </a>
-
-    <a 
-      routerLink="/about" 
-      routerLinkActive="text-[#61b390]" 
-      (click)="closeMenu()" 
-      class="hover:text-[#61b390] transition-colors py-1"
-    >
-      About
-    </a>
-
-    <a 
-      routerLink="/contact" 
-      routerLinkActive="text-[#61b390]" 
-      (click)="closeMenu()" 
-      class="hover:text-[#61b390] transition-colors py-1"
-    >
-      Contact
-    </a>
-
-    <div class="border-t border-[#61b390]/20 pt-3 mt-1">
+  <div class="border-t border-[#61b390]/20 pt-3 mt-1" *ngIf="authUiEnabled">
       <ng-container *ngIf="isLoggedIn; else mobileGuest">
         <div class="flex items-center justify-between">
           <a routerLink="/profile" (click)="closeMenu()" class="hover:text-[#61b390] font-medium text-sm">
@@ -158,6 +118,5 @@
         </div>
       </ng-template>
     </div>
-  </div>
 
 </nav>

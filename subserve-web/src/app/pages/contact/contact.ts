@@ -1,4 +1,4 @@
-import { Component, ChangeDetectorRef, inject } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { finalize, timeout } from 'rxjs';
@@ -15,7 +15,6 @@ import { NotificationService } from '../../services/notification';
 export class Contact {
   private readonly contactService = inject(ContactService);
   private readonly notification = inject(NotificationService);
-  private readonly cdr = inject(ChangeDetectorRef);
 
   formData: ContactRequest = {
     fullName: '',
@@ -24,18 +23,15 @@ export class Contact {
     message: ''
   };
 
-  isSubmitting = false;
+  readonly isSubmitting = signal(false);
 
   onSubmit() {
-    if (this.isSubmitting) return;
-    this.isSubmitting = true;
+    if (this.isSubmitting()) return;
+    this.isSubmitting.set(true);
 
     this.contactService.sendInquiry(this.formData).pipe(
       timeout(30000),
-      finalize(() => {
-        this.isSubmitting = false;
-        this.cdr.detectChanges(); // Forces button to immediately switch back from "Sending..."
-      })
+      finalize(() => this.isSubmitting.set(false))
     ).subscribe({
       next: () => {
         this.notification.success(
@@ -48,11 +44,14 @@ export class Contact {
           serviceCategory: 'Public Helpdesk (SARS, Home Affairs, PSIRA, SASSA)',
           message: ''
         };
-        this.cdr.detectChanges();
       },
       error: (err) => {
         console.error('Contact form submission error:', err);
-        if (err.name === 'TimeoutError') {
+        const backendMsg = this.extractErrorMessage(err);
+
+        if (backendMsg) {
+          this.notification.error(backendMsg, 'Service Unavailable');
+        } else if (err?.name === 'TimeoutError') {
           this.notification.error(
             'The request timed out. Please try again or reach us on WhatsApp.',
             'Request Timed Out'
@@ -63,10 +62,21 @@ export class Contact {
             'Submission Failed'
           );
         }
-        this.cdr.detectChanges();
       }
-      
     });
-    
+  }
+
+  private extractErrorMessage(err: any): string | null {
+    const raw = err?.error;
+    if (!raw) return null;
+    if (typeof raw === 'string') {
+      try {
+        const parsed = JSON.parse(raw);
+        return parsed?.message ?? null;
+      } catch {
+        return raw;
+      }
+    }
+    return raw?.message ?? null;
   }
 }

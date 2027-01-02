@@ -4,6 +4,12 @@ import { Observable, BehaviorSubject, tap } from 'rxjs';
 import { isPlatformBrowser } from '@angular/common';
 import { environment } from '../../environments/environment';
 
+export interface LoginResponse {
+  token: string;
+  expiresIn: number;
+  role: string;
+}
+
 @Injectable({
   providedIn: 'root'
 })
@@ -20,15 +26,19 @@ export class AuthService {
   ) {
     this.isBrowser = isPlatformBrowser(platformId);
     if (this.isBrowser) {
-      this.loggedIn.next(this.hasToken());
+      this.loggedIn.next(this.isAuthenticated());
     }
   }
 
-  login(email: string, password: string): Observable<any> {
-    return this.http.post<any>(`${this.api}/login`, { email, password }).pipe(
+  login(email: string, password: string): Observable<LoginResponse> {
+    return this.http.post<LoginResponse>(`${this.api}/login`, { email, password }).pipe(
       tap((res) => {
         if (this.isBrowser) {
           localStorage.setItem('token', res.token);
+          localStorage.setItem('role', res.role);
+          if (res.expiresIn) {
+            localStorage.setItem('expiresAt', String(Date.now() + res.expiresIn));
+          }
         }
         this.loggedIn.next(true);
       })
@@ -42,6 +52,8 @@ export class AuthService {
   logout() {
     if (this.isBrowser) {
       localStorage.removeItem('token');
+      localStorage.removeItem('role');
+      localStorage.removeItem('expiresAt');
     }
     this.loggedIn.next(false);
   }
@@ -51,7 +63,22 @@ export class AuthService {
     return !!localStorage.getItem('token');
   }
 
-  getToken() {
+  isAuthenticated(): boolean {
+    if (!this.hasToken()) return false;
+    const expiresAt = Number(localStorage.getItem('expiresAt') || 0);
+    if (expiresAt > 0 && Date.now() > expiresAt) {
+      this.logout();
+      return false;
+    }
+    return true;
+  }
+
+  getRole(): string | null {
+    if (!this.isBrowser) return null;
+    return localStorage.getItem('role');
+  }
+
+  getToken(): string | null {
     if (!this.isBrowser) return null;
     return localStorage.getItem('token');
   }

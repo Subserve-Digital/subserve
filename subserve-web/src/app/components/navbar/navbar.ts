@@ -13,6 +13,7 @@ export class Navbar implements OnInit {
 
   isMenuOpen = false;
   isLoggedIn = false;
+  readonly authUiEnabled = false; // Flip to true when public auth is ready
 
   constructor(
     private authService: AuthService,

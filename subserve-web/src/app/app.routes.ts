@@ -13,6 +13,10 @@ import { ProductDetail } from './pages/product-detail/product-detail';
 import { ProductComponent } from './pages/product/product';
 import { Orders } from './pages/orders/orders';
 
+// app.routes.ts
+
+import { authFeatureDisabledGuard, superAdminGuard } from './guards/auth.guard-guard';
+
 export const routes: Routes = [
   { path: '', component: HomeComponent },
   { path: 'products', component: ProductComponent },
@@ -20,12 +24,32 @@ export const routes: Routes = [
   { path: 'cart', component: CartComponent },
   { path: 'checkout', component: CheckoutComponent },
   { path: 'delivery-areas', component: DeliveryComponent },
-  {path:'login',component:Login},
-  { path: 'register', loadComponent: () => import('./pages/register/register').then(m => m.Register) },
-  {path:'services', component:VasServices},
-  {path:'about',component:About},
-  {path:'contact',component:Contact},
-  {path:'profile', component:Profile},
-  {path:'orders', component:Orders}
-];
+  { path: 'services', component: VasServices },
+  { path: 'about', component: About },
+  { path: 'contact', component: Contact },
+  { path: 'orders', component: Orders },
 
+  // Temporarily disabled routes
+  {
+    path: 'login',
+    canMatch: [authFeatureDisabledGuard],
+    loadComponent: () => import('./pages/login/login').then(m => m.Login),
+  },
+  {
+    path: 'register',
+    canMatch: [authFeatureDisabledGuard],
+    loadComponent: () => import('./pages/register/register').then(m => m.Register),
+  },
+  {
+    path: 'profile',
+    canMatch: [authFeatureDisabledGuard],
+    loadComponent: () => import('./pages/profile/profile').then(m => m.Profile),
+  },
+
+  // Separate admin entry URL (not linked in Navbar)
+  {
+    path: 'ops-admin',
+    canMatch: [superAdminGuard],
+    loadComponent: () => import('./pages/admin/admin').then(m => m.Admin),
+  },
+];
