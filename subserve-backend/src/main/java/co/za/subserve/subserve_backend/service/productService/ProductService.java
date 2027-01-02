@@ -3,7 +3,6 @@ package co.za.subserve.subserve_backend.service.productService;
 import co.za.subserve.subserve_backend.model.ProductSnapshot;
 import co.za.subserve.subserve_backend.repository.ProductSnapshotRepository;
 import lombok.RequiredArgsConstructor;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
