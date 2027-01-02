@@ -5,10 +5,12 @@ import { Navbar } from './components/navbar/navbar';
 import { Footer } from './components/footer/footer';
 import { CookieBannerComponent } from './components/cookie-banner/cookie-banner';
 import { AnalyticsService } from './services/analytics';
+import { Notification } from './components/notification/notification';
+
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, Navbar, Footer, CookieBannerComponent],
+  imports: [RouterOutlet, Navbar, Footer, CookieBannerComponent, Notification],
   templateUrl: './app.html',
   styleUrl: './app.scss'
 })
