@@ -1,1 +1,0 @@
-import{$a as a,Fa as n,_a as i,mb as m}from"./chunk-PGEMN54D.js";var o=class t{static \u0275fac=function(e){return new(e||t)};static \u0275cmp=n({type:t,selectors:[["app-admin"]],decls:2,vars:0,template:function(e,p){e&1&&(i(0,"p"),m(1,"admin works!"),a())},encapsulation:2})};export{o as Admin};
