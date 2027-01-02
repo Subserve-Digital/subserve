@@ -24,6 +24,7 @@ public class SecurityConfiguration {
 
     private final AuthenticationProvider authenticationProvider;
     private final JwtAuthenticationFilter jwtAuthenticationFilter;
+
     @Value("${prodAllowedOrigin}")
     private String prodAllowedOrigin;
 
@@ -38,10 +39,10 @@ public class SecurityConfiguration {
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http
-                // ✅ REQUIRED for JWT APIs
+                // REQUIRED for JWT APIs
                 .csrf(csrf -> csrf.disable())
 
-                // ✅ ENABLE CORS
+                // ENABLE CORS
                 .cors(Customizer.withDefaults())
 
                 .authorizeHttpRequests(auth -> auth
@@ -61,8 +62,18 @@ public class SecurityConfiguration {
                 .addFilterBefore(
                         jwtAuthenticationFilter,
                         UsernamePasswordAuthenticationFilter.class
-                ) .exceptionHandling(ex -> ex
-                        .authenticationEntryPoint((req, res, e) -> res.sendError(HttpServletResponse.SC_UNAUTHORIZED))
+                )
+
+                .exceptionHandling(ex -> ex
+                        .authenticationEntryPoint((req, res, e) -> {
+                            res.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
+                            res.setContentType("application/json");
+                            res.setCharacterEncoding("UTF-8");
+                            res.setHeader("X-Auth-Source", "entry-point");
+                            res.getWriter().write(
+                                    "{\"status\":401,\"error\":\"Unauthorized\",\"message\":\"Authentication required\"}"
+                            );
+                        })
                 );
 
         return http.build();
@@ -79,12 +90,12 @@ public class SecurityConfiguration {
                 "https://www.subserve.co.za"
         ));
         if (prodAllowedOrigin != null && !prodAllowedOrigin.isBlank()) {
-        for (String origin : prodAllowedOrigin.split(",")) {
+            for (String origin : prodAllowedOrigin.split(",")) {
                 String trimmed = origin.trim();
                 if (!trimmed.isEmpty() && !origins.contains(trimmed)) {
-                origins.add(trimmed);
+                    origins.add(trimmed);
                 }
-        }
+            }
         }
         configuration.setAllowedOriginPatterns(origins);
 
@@ -98,9 +109,7 @@ public class SecurityConfiguration {
 
         configuration.setAllowCredentials(true);
 
-        UrlBasedCorsConfigurationSource source =
-                new UrlBasedCorsConfigurationSource();
-
+        UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
         source.registerCorsConfiguration("/**", configuration);
         return source;
     }

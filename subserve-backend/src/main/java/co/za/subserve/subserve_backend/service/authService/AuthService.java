@@ -58,7 +58,7 @@ public class AuthService
 
             return userRepository.save(user);
         }
-        return null;
+        throw new ResponseStatusException(HttpStatus.CONFLICT, "Email already registered");
     }
 
 
