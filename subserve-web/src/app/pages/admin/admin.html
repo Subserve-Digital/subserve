@@ -1,1 +1,57 @@
-<p>admin works!</p>
+<!-- admin.html -->
+<section class="max-w-6xl mx-auto p-6 space-y-8">
+  <div class="flex items-center justify-between">
+    <h1 class="text-2xl font-bold text-[#01352c]">Admin Service Manager</h1>
+    <div class="flex gap-3">
+      <button (click)="saveAll()" class="bg-[#01352c] text-white px-4 py-2 rounded text-sm font-semibold">
+        Save All Changes
+      </button>
+      <button (click)="logout()" class="bg-red-600 text-white px-3 py-2 rounded text-sm font-semibold">
+        Logout
+      </button>
+    </div>
+  </div>
+
+  <p *ngIf="statusMessage" class="text-emerald-700 text-sm font-medium">{{ statusMessage }}</p>
+  <p *ngIf="errorMessage" class="text-red-600 text-sm font-medium">{{ errorMessage }}</p>
+
+  <!-- Add New Service (defaults to hidden) -->
+  <form (ngSubmit)="createService()" class="grid md:grid-cols-4 gap-3 bg-white p-4 rounded shadow">
+    <input [(ngModel)]="draft.title" name="title" placeholder="Title" required class="border rounded px-3 py-2" />
+    <input [(ngModel)]="draft.category" name="category" placeholder="Category" required class="border rounded px-3 py-2" />
+    <input [(ngModel)]="draft.price" name="price" placeholder="Price (e.g. R150)" required class="border rounded px-3 py-2" />
+    <input [(ngModel)]="draft.route" name="route" placeholder="Route (e.g. /contact)" required class="border rounded px-3 py-2" />
+    <input [(ngModel)]="draft.pillarColor" name="pillarColor" placeholder="#61b390" class="border rounded px-3 py-2" />
+    <select [(ngModel)]="draft.status" name="status" class="border rounded px-3 py-2">
+      <option value="online">online</option>
+      <option value="in_store">in_store</option>
+      <option value="coming_soon">coming_soon</option>
+    </select>
+    <input [(ngModel)]="draft.description" name="description" placeholder="Description" required class="border rounded px-3 py-2 md:col-span-2" />
+    <button class="bg-[#61b390] text-white px-4 py-2 rounded font-semibold md:col-span-4">
+      Add Service (Hidden by Default)
+    </button>
+  </form>
+
+  <!-- Existing Services -->
+  <div class="space-y-4">
+    <div *ngFor="let item of services" class="bg-white p-4 rounded shadow grid md:grid-cols-6 gap-3 items-center">
+      <input [(ngModel)]="item.title" class="border rounded px-2 py-1" />
+      <input [(ngModel)]="item.category" class="border rounded px-2 py-1" />
+      <input [(ngModel)]="item.price" class="border rounded px-2 py-1" />
+      <select [(ngModel)]="item.status" class="border rounded px-2 py-1">
+        <option value="online">online</option>
+        <option value="in_store">in_store</option>
+        <option value="coming_soon">coming_soon</option>
+      </select>
+      <button (click)="toggleVisibility(item)" class="px-3 py-1 rounded text-xs font-semibold"
+        [class]="item.visible ? 'bg-emerald-100 text-emerald-800' : 'bg-gray-200 text-gray-700'">
+        {{ item.visible ? 'Visible (Click to Hide)' : 'Hidden (Click to Show)' }}
+      </button>
+      <div class="flex gap-2">
+        <button (click)="saveSingle(item)" class="bg-[#01352c] text-white px-3 py-1 rounded text-xs">Save</button>
+        <button (click)="deleteService(item)" class="bg-red-600 text-white px-3 py-1 rounded text-xs">Delete</button>
+      </div>
+    </div>
+  </div>
+</section>

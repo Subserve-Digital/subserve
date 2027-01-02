@@ -1,0 +1,12 @@
+<!-- admin-login.html -->
+<section class="max-w-md mx-auto my-16 p-6 bg-white rounded-lg shadow">
+  <h1 class="text-2xl font-bold text-[#01352c] mb-4">SuperAdmin Sign In</h1>
+  <form (ngSubmit)="submit()" class="space-y-4">
+    <input [(ngModel)]="email" name="email" type="email" required placeholder="Email" class="w-full border rounded px-3 py-2" />
+    <input [(ngModel)]="password" name="password" type="password" required placeholder="Password" class="w-full border rounded px-3 py-2" />
+    <p *ngIf="error" class="text-sm text-red-600">{{ error }}</p>
+    <button [disabled]="loading" class="w-full bg-[#01352c] text-white py-2 rounded font-semibold">
+      {{ loading ? 'Signing in...' : 'Sign In' }}
+    </button>
+  </form>
+</section>

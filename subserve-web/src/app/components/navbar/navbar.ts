@@ -1,3 +1,4 @@
+// src/app/components/navbar/navbar.ts
 import { CommonModule } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
 import { Router, RouterLink, RouterLinkActive } from '@angular/router';
@@ -10,10 +11,10 @@ import { AuthService } from '../../services/auth.service';
   styleUrl: './navbar.scss',
 })
 export class Navbar implements OnInit {
-
   isMenuOpen = false;
   isLoggedIn = false;
-  readonly authUiEnabled = false; // Flip to true when public auth is ready
+  readonly authUiEnabled = false;
+  readonly commerceUiEnabled = false; // Hides Cart & Orders/Requests
 
   constructor(
     private authService: AuthService,
